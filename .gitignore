@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+app/venv/
+app/.tmp/
+
+# Django
+app/db.sqlite3
+app/staticfiles/
+app/media/*
+!app/media/.gitkeep
+
+# Secretos
+.env
+.env.local
+app/.env
+
+# Datos sensibles del área
+*.xlsx
+*.xls
+*.csv
+
+# IDE
+.idea/
+.vscode/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

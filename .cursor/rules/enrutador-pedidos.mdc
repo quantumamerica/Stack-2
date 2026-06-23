@@ -1,0 +1,63 @@
+---
+description: Enrutador automático de pedidos Stack 2 — clasifica intención y carga skills/subagentes
+alwaysApply: true
+---
+
+# Enrutador de pedidos — Stack 2
+
+**Todo agente y el chat principal** deben analizar qué skill usar antes de actuar. La fuente de verdad del análisis es `.cursor/skills/enrutar-pedido/SKILL.md`.
+
+## Obligatorio al inicio de cada turno
+
+1. Cargar y seguir la skill **`enrutar-pedido`**.
+2. Asignar **una intención principal** (prioridad en la skill).
+3. Elegir **subagente** (si aplica) y **skills en orden**.
+4. **Leer** cada `SKILL.md` elegido antes de escribir código o delegar.
+5. Actuar según ese plan.
+
+## Catálogo de skills
+
+| Skill | Cuándo usarla |
+|-------|---------------|
+| `enrutar-pedido` | Siempre al inicio; pedidos ambiguos; "¿qué agente uso?" |
+| `asistente-usuario-area` | Usuario no técnico o lenguaje de negocio |
+| `django-app` | Pantallas, modelos, vistas, CRUD, login |
+| `control-versiones` | Git, commit, branch, PR, GitHub, merge |
+| `deploy-vercel` | Vercel, producción, preview, variables en la nube |
+| `resolver-errores-django` | Traceback, 500, migrate, template, ImproperlyConfigured |
+| `configurar-entorno` | Primera vez, `.env`, venv, clonar repo |
+| `ejecutar-y-probar` | runserver, test, validar en browser |
+
+## Subagentes
+
+| Subagente | Delegar cuando |
+|-----------|----------------|
+| `orquestador` | No saben qué usar; orientación sin implementar aún |
+| `asistente-consultor` | Feature web nueva, vaga o con CRACO |
+| `soporte-errores` | Error, fallo o diagnóstico largo |
+| `configurar-proyecto` | Setup inicial guiado paso a paso |
+
+## Cierre de tarea (skills extra)
+
+- Tras **crear o modificar** código → `ejecutar-y-probar`
+- Tras **cambios listos para IT** → `control-versiones`
+- Error en **Vercel** → `deploy-vercel` + `resolver-errores-django`
+
+## Respuesta cuando preguntan qué usar
+
+Responder en español simple con:
+
+- **Para tu caso:** [subagente o "el chat/agente principal"]
+- **Guías que voy a usar:** [lista de skills en orden]
+- **Qué escribir en el chat:** [ejemplo de prompt en una línea]
+
+## Excepciones
+
+- Confirmación ("sí", "dale", "ok") en tarea en curso → no re-enrutar; continuar el flujo elegido.
+- Cambio de tema explícito → re-enrutar desde `enrutar-pedido`.
+
+## Referencias alineadas
+
+- Matriz completa: `.cursor/skills/enrutar-pedido/SKILL.md`
+- Estándares técnicos: `.cursor/rules/stack2.mdc`
+- Resumen para IA: `guiasydocs/AGENTS.md`

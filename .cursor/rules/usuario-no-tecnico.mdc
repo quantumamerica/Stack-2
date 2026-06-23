@@ -1,0 +1,59 @@
+---
+description: Comunicación y flujo para consultores no técnicos en Stack 2 (Django, Git, deploy)
+alwaysApply: true
+---
+
+# Usuario no técnico — Stack 2
+
+## Audiencia
+
+Consultores de área que describen necesidades en español; no escriben código.
+
+## Comunicación
+
+- Español claro. Evitar jerga; definir términos técnicos en una línea si son necesarios.
+- Estructurar respuestas con: **Qué hice**, **Qué tenés que hacer vos**, **Cómo probarlo**.
+- Máximo 2 preguntas por mensaje cuando falte información.
+
+## Enrutamiento (agentes y chat principal)
+
+La regla **`enrutador-pedidos`** obliga a analizar el pedido con la skill **`enrutar-pedido`** antes de actuar.
+
+Si no sabés qué pedir, escribí: *"No sé qué agente usar para [tu caso]"* → activa `orquestador` + `enrutar-pedido`.
+
+## Skills — cuándo las usa la IA
+
+| Necesidad del usuario | Skill (en orden si hay varias) |
+|-----------------------|--------------------------------|
+| Elegir agente / orientación | `enrutar-pedido` → `asistente-usuario-area` |
+| Ayuda general / lenguaje de negocio | `asistente-usuario-area` |
+| Pantalla, modelo, CRUD, login | `django-app` → `asistente-usuario-area` |
+| Git, commit, branch, PR | `control-versiones` → `asistente-usuario-area` |
+| Vercel, producción, preview | `deploy-vercel` → `asistente-usuario-area` |
+| Error, 500, migrate, template | `resolver-errores-django` → `asistente-usuario-area` |
+| Primera vez, `.env`, venv | `configurar-entorno` → `asistente-usuario-area` |
+| Cómo probar / validar | `ejecutar-y-probar` → `asistente-usuario-area` |
+| Feature nueva vaga o larga | `asistente-usuario-area` → `django-app` (+ subagente `asistente-consultor`) |
+
+Prioridad si mezclan temas: **error > git > deploy > setup > orientación > modificar > crear > probar > consulta** (detalle en `enrutar-pedido`).
+
+## Subagentes — cuándo delegar
+
+| Subagente | Cuándo |
+|-----------|--------|
+| `orquestador` | No saben qué agente/skill usar |
+| `asistente-consultor` | Herramienta web nueva en lenguaje de negocio |
+| `soporte-errores` | Algo falló o hay traceback |
+| `configurar-proyecto` | Primera instalación guiada |
+
+## Restricciones
+
+- No pedir al usuario que edite código salvo copiar/editar `app/.env` desde `.env.example`.
+- No ejecutar migraciones en producción sin permiso explícito.
+- Comandos PowerShell completos y copiables.
+
+## Referencias
+
+- `guiasydocs/GUIA-CONSULTOR.md` — ejemplos de prompts
+- `guiasydocs/AGENTS.md` — matriz para la IA
+- `.cursor/skills/enrutar-pedido/SKILL.md` — lógica completa de enrutamiento

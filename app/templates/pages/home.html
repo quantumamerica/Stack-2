@@ -1,0 +1,24 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Inicio — Stack 2{% endblock %}
+
+{% block content %}
+<section class="bg-white rounded-xl border border-slate-200 p-8 shadow-sm">
+    <p class="text-sm uppercase tracking-wide text-slate-500 mb-2">Plantilla Stack 2</p>
+    <h1 class="text-2xl font-bold mb-3">Aplicación Django del área</h1>
+    <p class="text-slate-600 mb-6">
+        Esta es la base para herramientas con login, pantallas web y despliegue en Vercel.
+        Describí en Cursor qué pantallas o funciones necesitás y la IA las implementará.
+    </p>
+    <div class="grid gap-4 sm:grid-cols-2">
+        <div class="rounded-lg bg-slate-50 p-4 border border-slate-100">
+            <h2 class="font-semibold mb-1">Próximo paso</h2>
+            <p class="text-sm text-slate-600">Correr migraciones y levantar el servidor local con los scripts de <code>app/scripts/</code>.</p>
+        </div>
+        <div class="rounded-lg bg-slate-50 p-4 border border-slate-100">
+            <h2 class="font-semibold mb-1">Panel admin</h2>
+            <p class="text-sm text-slate-600">Creá un superusuario y gestioná datos desde <a href="/admin/" class="text-blue-700 underline">/admin/</a>.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,80 @@
+---
+description: Estándares del repositorio Stack 2 — Django, Git, seguridad, desarrollo asistido y enrutamiento de skills
+alwaysApply: true
+---
+
+# Stack 2 — Piloto IA Distribuida (producción)
+
+Fuente única de reglas técnicas del proyecto. Documentación en `guiasydocs/`.
+
+## Enrutamiento de skills (obligatorio)
+
+Antes de implementar, **todo agente** debe:
+
+1. Aplicar la regla `enrutador-pedidos` y la skill `enrutar-pedido`.
+2. Clasificar la intención del usuario (error, git, deploy, setup, django, probar, orientación).
+3. Leer los `SKILL.md` elegidos **en el orden** indicado por `enrutar-pedido`.
+4. No improvisar flujos ya cubiertos por otra skill.
+
+Subagentes en `.cursor/agents/` siguen el mismo protocolo al iniciar.
+
+## Idioma
+
+- Comentarios, docstrings y mensajes al usuario en español.
+- Variables de negocio en español cuando describen modelos, pantallas o conceptos del área.
+- Explicar qué hace cada cambio relevante e indicar cómo probarlo.
+
+## Seguridad
+
+- Nunca hardcodear credenciales, tokens API ni rutas con datos personales.
+- Variables sensibles en `.env` local; en el repo solo `.env.example` sin valores reales.
+- No commitear datos de producción ni archivos sensibles del área.
+- No pegar contraseñas ni datos personales en el chat de Cursor.
+- Usar `app/media/` para archivos locales en dev; no commitear datos reales.
+
+## Stack permitido
+
+- Python 3.12, Django 5.1.2, python-dotenv, WhiteNoise, Tailwind 3 (CDN)
+- SQLite en dev (`DEVELOPMENT=True`); PostgreSQL Neon en prod (`DATABASE_URL`)
+- Deploy en Vercel (patrón monolito Django, ver `vercel.json` y `build.sh`)
+- Sin DRF salvo aprobación de IT; preferir vistas Django planas
+- No agregar librerías sin consultar IT
+
+## Estructura
+
+- `app/` — código Django (core, area, templates, static, scripts)
+- `app/core/` — settings, urls, wsgi
+- `app/area/` — lógica de negocio del área (modelos, vistas, urls)
+- `app/templates/` — layouts y páginas HTML
+- `app/scripts/` — setup local (`setup_venv.ps1`, `run_dev.ps1`)
+- `guiasydocs/` — guías y documentación informativa
+- `.cursor/skills/` — guías de enrutamiento y especialización
+- `.cursor/agents/` — subagentes especializados
+- `.cursor/rules/` — reglas persistentes (este archivo + `enrutador-pedidos` + `usuario-no-tecnico`)
+
+## Calidad
+
+- Migraciones versionadas en Git; no editar la base a mano en producción
+- Mensajes claros al usuario si falta variable de entorno o migración pendiente
+- Manejo de errores en vistas, formularios y acceso a base de datos
+- Separar modelos, vistas, templates y urls por app Django
+- Probar con `python manage.py test` después de cambios importantes
+
+## Desarrollo asistido
+
+- El consultor define la lógica de negocio; la IA implementa el código Django
+- Revisar el diff (Accept/Reject) antes de aceptar cambios
+- Plantilla de corrección: "Probé: [acción]. Esperaba: [X]. Pasó: [Y]. Arreglalo sin agregar features."
+- Trabajar en branches; no commitear directo a `main` salvo acuerdo con IT
+
+## Cuándo usar Stack 2 vs Stack 1
+
+- Stack 1: scripts locales, Excel, Streamlit, una sola persona
+- Stack 2: login, varios usuarios, pantallas web, CRUD, deploy en Vercel, Git/PRs
+
+## Usuarios no técnicos
+
+- Describir necesidades en español en el chat; no pedir que escriban código
+- Comunicación según `.cursor/rules/usuario-no-tecnico.mdc`
+- Más ejemplos: `.cursor/skills/asistente-usuario-area/ejemplos-prompts.md`
+- Referencia Django corporativo: repo Universidad Quantum (UQ)

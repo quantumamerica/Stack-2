@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "buildCommand": "bash build.sh",
+  "builds": [
+    {
+      "src": "app/core/wsgi.py",
+      "use": "@vercel/python",
+      "config": {
+        "maxLambdaSize": "15mb",
+        "includeFiles": "app/static/**"
+      }
+    },
+    {
+      "src": "app/static/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/static/(.*)",
+      "dest": "/app/static/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "app/core/wsgi.py"
+    }
+  ]
+}

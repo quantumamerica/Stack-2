@@ -1,0 +1,5 @@
+# Stack 2 — dependencias en app/requirements.txt
+# Este archivo existe por compatibilidad; instalar desde app/:
+#   cd app; .\scripts\setup_venv.ps1
+
+-r app/requirements.txt
